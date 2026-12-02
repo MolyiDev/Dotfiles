@@ -1,0 +1,9 @@
+[Unit]
+Description=Mirror /mnt/HDD to /mnt/HDD2
+RequiresMountsFor=/mnt/HDD /mnt/HDD2
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/systemd/user/hdd-mirror.sh
+Nice=19
+IOSchedulingClass=idle

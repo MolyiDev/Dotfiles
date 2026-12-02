@@ -55,8 +55,10 @@ if [ -d "$USER_SRC" ]; then
     say "Processing USER services from $USER_SRC..."
 
     # Enable services
-    find "$USER_SRC" -name "*.service" | while read file_path; do
+    find "$USER_SRC" -maxdepth 1 \( -name "*.service" -o -name "*.timer" \) | while read file_path; do
         file_name=$(basename "$file_path")
+        # Timer-driven units have no [Install]
+        grep -q '^\[Install\]' "$file_path" || continue
 
         # Enable
         say "Enabling $file_name..."
