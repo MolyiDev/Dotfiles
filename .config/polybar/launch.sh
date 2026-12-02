@@ -1,10 +1,7 @@
 #!/usr/bin/env bash
 
-# Kill any polybar instantes that are already running.
-killall -q polybar
-
-# Wait until the instances have been killed.
-while pgrep -u $UID -x polybar >/dev/null; do sleep 1; done
+# Stop polybar and its module scripts if they are already running.
+~/.config/polybar/stop.sh
 
 # Check if we have multiple monitors and launch polybar.
 if type "xrandr"; then

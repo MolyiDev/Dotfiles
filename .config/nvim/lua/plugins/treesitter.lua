@@ -13,6 +13,8 @@ return {
 		local ensure_installed = {
 			"lua",
 			"luau",
+			"python",
+			"c_sharp",
 			"javascript",
 			"typescript",
 			"regex",

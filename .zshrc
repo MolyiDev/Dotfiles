@@ -76,3 +76,4 @@ source "$HOME/.local/bin/env"
 
 # Codex installer
 export PATH="/home/molyi/.local/bin:$PATH"
+[ -s "/home/molyi/.jabba/jabba.sh" ] && source "/home/molyi/.jabba/jabba.sh"

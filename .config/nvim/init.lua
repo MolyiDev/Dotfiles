@@ -66,6 +66,8 @@ require("lazy").setup({
 	require("plugins.noice"),
 	require("plugins.yazi"),
 	require("plugins.markdown-preview"),
+	require("plugins.colorpicker"),
+	require("plugins.csharp"),
 })
 
 -- [[ Requires ]]

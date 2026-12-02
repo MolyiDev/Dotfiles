@@ -8,11 +8,13 @@ export FILE_MANAGER=thunar
 
 ### Output ###
 xrandr --setprovideroutputsource modesetting NVIDIA-0
-xrandr --output HDMI-0 --primary --output DP-0 --mode 1366x768 --left-of HDMI-0
+xrandr --output DP-0 --mode 1360x768
+# xrandr --output HDMI-0 --primary --output DP-0 --off
 # Xft.dpi for i3lock scaling
 [ -f ~/.Xresources ] && xrdb -merge ~/.Xresources
 bspc monitor DP-0 -d 1 2 3 4 5 6 7 8 9 10
-bspc monitor HDMI-0 -d 1 2 3 4 5 6 7 8 9 10
+# HDMI-0 waits for its link to settle, then polybar starts
+~/.config/bspwm/scripts/monitors.sh &
 
 ### Rules/EnvVars ###
 gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
@@ -27,6 +29,10 @@ bspc rule -a Chromium desktop='^2'
 bspc rule -a mplayer2 state=floating
 bspc rule -a Kupfer.py focus=on
 bspc rule -a Screenkey manage=off
+
+# Rules that depend on what is on screen when the window maps (Roblox Studio
+# gets an empty desktop on HDMI-0 so it is not tiled against a terminal).
+bspc config external_rules_command ~/.config/bspwm/scripts/external_rules.sh
 
 ### Visual ###
 # Borders
@@ -47,6 +53,10 @@ bspc config focus_follows_pointer true
 bspc config pointer_follows_focus false
 bspc config pointer_follows_monitor true
 bspc config pointer_modifier mod4
+# Ignore _NET_ACTIVE_WINDOW from clients. Roblox Studio sends one once a place has
+# finished loading, which yanked the view to its desktop and, with
+# pointer_follows_monitor, dragged the pointer to the other screen with it.
+bspc config ignore_ewmh_focus true
 
 # Keep monitor on, it will be managed by the idle script.
 xset s off dpms 0 0 0
@@ -64,6 +74,11 @@ bspc config borderless_monocle true
 bspc config gapless_monocle true
 
 ### Startup ###
+# Polkit for graphical password prompts
+if ! pgrep -u "$(id -u)" -f '^/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1([[:space:]]|$)' >/dev/null; then
+    /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+fi
+
 # Inputplug for re-applying input settings on hotplug
 pgrep -x inputplug >/dev/null || inputplug -c ~/.config/bspwm/scripts/input.sh &
 
@@ -72,9 +87,6 @@ pgrep -x sxhkd >/dev/null || sxhkd &
 
 # Feh for Wallpapers
 feh --bg-fill ~/.config/Wallpaper.jpg &
-
-# Polybar
-~/.config/polybar/launch.sh &
 
 # Idle
 ~/.config/bspwm/scripts/idle.sh &

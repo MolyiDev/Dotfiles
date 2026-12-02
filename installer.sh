@@ -16,16 +16,16 @@ WINDOW_MANAGER="${WINDOW_MANAGER,,}"
 
 ### Packages ###
 PKGS_COMMON=(
-    base-devel git curl wget rsync tar xz fbset flatpak nut
-    7zip eza fd fzf ripgrep yq tmux nvim yazi npm unrar unzip gvfs jq xdg-user-dirs
+    base-devel git curl wget rsync tar xz fbset flatpak nut ly
+    7zip eza fd fzf ripgrep yq tmux nvim yazi npm rustup unrar unzip gvfs jq xdg-user-dirs
     zsh zsh-syntax-highlighting
     ttf-jetbrains-mono ttf-jetbrains-mono-nerd otf-codenewroman-nerd
     vim-spell-en vim-spell-es
     nwg-look
     vlc vlc-plugins-all gimp xournalpp obs-studio
     thunar tumbler baobab pavucontrol
-    pipewire pipewire-pulse pipewire-alsa wireplumber easyeffects
-    discord steam gamemode
+    pipewire pipewire-pulse pipewire-alsa wireplumber easyeffects qpwgraph
+    discord steam gamemode mangohud
 )
 
 AUR_COMMON=(
@@ -34,15 +34,17 @@ AUR_COMMON=(
     awatcher-bundle
     zen-browser-bin
     localsend-bin
+    losslesscut-bin
     qimgv-git
     obs-pipewire-audio-capture
-    vinegar
 )
 
 FLATPAKS_COMMON=(
     org.gnome.Calculator
     org.vinegarhq.Sober
     com.stremio.Stremio
+    io.github.riyaniii.Kaori
+    org.vinegarhq.Vinegar
 )
 
 PKGS_WM=()
@@ -56,7 +58,7 @@ case "$WINDOW_MANAGER" in
             sxhkd alacritty rofi polybar feh maim
             xdg-desktop-portal-gtk xclip xdotool
             xorg-server xorg-xev xorg-xinit xorg-xinput xorg-xrandr xorg-xrdb xorg-xset xorg-xsetroot
-            xss-lock snixembed dunst
+            xss-lock snixembed dunst libnotify polkit-gnome lm_sensors
         )
         AUR_WM=( i3lock-color xidlehook inputplug )
         ;;
@@ -137,9 +139,40 @@ yay -S --needed --noconfirm "${ALL_AUR[@]}"
 # Tools
 if ! have_cmd rojo; then
     say "Installing rojo..."
-    # Export cargo (It was just installed)
+    # Rust toolchain via rustup
     export PATH="$HOME/.cargo/bin:$PATH"
+    rustup default stable
     cargo install rojo --version ^7
+fi
+
+if [[ ! -x "$HOME/.local/bin/orchard" ]]; then
+    say "Installing Orchard..."
+    # Latest canary version (manifest payload is base64 JSON)
+    orchard_ver="$(curl -fsSL https://depot.sfg545.dev/releases/canary.json | jq -r .payload | base64 -d | jq -r .version)"
+    mkdir -p "$HOME/.local/bin"
+    curl -fL -o "$HOME/.local/bin/orchard" "https://depot.sfg545.dev/downloads/canary/$orchard_ver/Orchard-Linux-x86_64.AppImage"
+    chmod +x "$HOME/.local/bin/orchard"
+
+    # Icon from the AppImage
+    tmpdir="$(mktemp -d)"
+    pushd "$tmpdir" >/dev/null
+    "$HOME/.local/bin/orchard" --appimage-extract "usr/share/icons/hicolor/512x512/apps/orchard.png" >/dev/null
+    install -Dm644 squashfs-root/usr/share/icons/hicolor/512x512/apps/orchard.png "$HOME/.local/share/icons/hicolor/512x512/apps/orchard.png"
+    popd >/dev/null
+    rm -rf "$tmpdir"
+
+    # App launcher entry
+    mkdir -p "$HOME/.local/share/applications"
+    cat > "$HOME/.local/share/applications/orchard.desktop" <<EOF
+[Desktop Entry]
+Name=Orchard
+Comment=YouTube Music client
+Exec=$HOME/.local/bin/orchard
+Icon=orchard
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Player;
+EOF
 fi
 
 # Dotfiles

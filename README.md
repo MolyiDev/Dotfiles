@@ -27,19 +27,25 @@ These are my personalized dotfiles for **Hyprland**/**Niri**/**Sway**/**bspwm**,
 - **[EasyEffects](https://github.com/wwmm/easyeffects)** - Audio effects (mic).
 - **[Flatpak](https://flatpak.org/)** - Apps distributions for Linux.
     - **[Calculator](https://github.com/GNOME/gnome-calculator)** - A Calculator.
+    - **[Kaori](https://github.com/riyaniii/Kaori)** - Comic reader.
     - **[Sober](https://sober.vinegarhq.org)** - Roblox for Linux.
     - **[Stremio](https://www.stremio.com/)** - Media center.
+    - **[Vinegar](https://vinegarhq.org/)** - Roblox Studio for Linux.
 - **[gamemode](https://github.com/FeralInteractive/gamemode)** - Games optimizer.
 - **[Gimp](https://www.gimp.org/)** - Image editor.
 - **[LocalSend](https://localsend.org/)** - Share files to nearby devices.
+- **[LosslessCut](https://github.com/mifi/lossless-cut)** - Lossless video trimmer.
+- **[Ly](https://codeberg.org/fairyglade/ly)** - TUI login manager.
+- **[MangoHud](https://github.com/flightlessmango/MangoHud)** - In-game performance overlay.
 - **[Network UPS Tools](https://networkupstools.org/)** - UPS monitoring and safe shutdown.
 - **[nwg-look](https://github.com/nwg-piotr/nwg-look)** - GTK3 Settings editor.
 - **[OBS Studio](https://obsproject.com/)** - Screen recorder (with PipeWire audio capture plugin).
+- **[Orchard](https://github.com/sfg5453/orchard)** - YouTube Music client (AppImage).
 - **[Papirus Folders](https://github.com/PapirusDevelopmentTeam/papirus-folders)** - Folder icon color changer.
 - **[Pavucontrol](https://freedesktop.org/software/pulseaudio/pavucontrol)** - GUI Audio configuration.
 - **[qimgv](https://github.com/easymodo/qimgv)** - Image viewer.
+- **[qpwgraph](https://gitlab.freedesktop.org/rncbc/qpwgraph)** - PipeWire patchbay.
 - **[Thunar](https://docs.xfce.org/xfce/thunar/start)** - Lightweight file manager.
-- **[Vinegar](https://vinegarhq.org/)** - Roblox Studio for Linux.
 - **[VLC](https://www.videolan.org/vlc/)** - Media player.
 - **[Xournal++](https://github.com/xournalpp/xournalpp)** - Notetaking.
 - **[Zen Browser](https://github.com/zen-browser/desktop)** - Zen Browser is a Firefox-based 'Browser' (yhea, crazy).
@@ -82,7 +88,9 @@ These are my personalized dotfiles for **Hyprland**/**Niri**/**Sway**/**bspwm**,
 - **[feh](https://github.com/derf/feh)** - Image viewer (used for wallpapers).
 - **[i3lock-color](https://github.com/Raymo111/i3lock-color)** - Screen locker.
 - **[inputplug](https://github.com/andrewshadura/inputplug)** - Re-applies input settings on device hotplug.
+- **[lm_sensors](https://github.com/lm-sensors/lm-sensors)** - CPU/RAM temperatures (polybar).
 - **[maim](https://github.com/naelstrof/maim)** - Screenshot tool.
+- **[polkit-gnome](https://gitlab.gnome.org/Archive/policykit-gnome)** - Graphical password prompts.
 - **[polybar](https://github.com/polybar/polybar)** - Status bar.
 - **[rofi](https://github.com/davatorium/rofi)** - App launcher.
 - **[snixembed](https://git.sr.ht/~steef/snixembed)** - Tray icons.
@@ -101,7 +109,6 @@ These are my personalized dotfiles for **Hyprland**/**Niri**/**Sway**/**bspwm**,
 alacritty                   # Terminal emulator.
 awatcher-bundle             # Activity and idle watcher.
 baobab                      # Disk usage analyzer.
-cargo                       # Rust package manager.
 discord                     # It's Discord.
 dunst                       # Notification daemon.
 easyeffects                 # Audio effects (mic).
@@ -121,26 +128,37 @@ hyprpicker                  # Color picker.
 hyprshot                    # Screenshot tool.
 i3lock-color                # Screen locker.
 inputplug                   # Re-applies input settings on hotplug.
+io.github.riyaniii.Kaori    # Comic reader (Flatpak).
+libnotify                   # notify-send.
+lm_sensors                  # Hardware temperatures.
 localsend-bin               # Share files to nearby devices.
+losslesscut-bin             # Lossless video trimmer.
+ly                          # Login manager.
 maim                        # Screenshot tool.
+mangohud                    # In-game performance overlay.
 npm                         # Package manager.
 nut                         # UPS monitoring and shutdown.
 nvim                        # Terminal text editor. 
 nwg-look                    # GTK settings editor.
 obs-pipewire-audio-capture  # OBS audio capture (PipeWire).
 obs-studio                  # Screen recorder.
+orchard                     # YouTube Music client (AppImage).
 org.gnome.Calculator        # Calculator (Flatpak).
 org.vinegarhq.Sober         # Roblox Client (Flatpak).
+org.vinegarhq.Vinegar       # Roblox Studio (Flatpak).
 com.stremio.Stremio         # Media center.
 papirus-folders             # Folder icon theme tool.
 pavucontrol                 # GUI audio configuration.
 pipewire                    # Audio server.
 pipewire-alsa               # ALSA support.
 pipewire-pulse              # PulseAudio compatibility.
+polkit-gnome                # Graphical password prompts.
 polybar                     # Status bar.
 qimgv-git                   # Image viewer.
+qpwgraph                    # PipeWire patchbay.
 ripgrep                     # Text searcher.
 rofi                        # App launcher.
+rustup                      # Rust toolchain (cargo).
 snixembed                   # Tray Icons.
 steam                       # Steam.
 stremio                     # Media Center.
@@ -152,7 +170,6 @@ thunar                      # File manager.
 tmux                        # Terminal multiplexer.
 tumbler                     # Images preview for thunar.
 unrar                       # Unrar.
-vinegar                     # Roblox Studio.
 vlc                         # Media player.
 vlc-plugins-all             # Plugins for VLC.
 waybar                      # Wayland status bar.

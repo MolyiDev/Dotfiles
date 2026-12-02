@@ -142,6 +142,10 @@ return {
 
 			luau_lsp = {},
 
+			basedpyright = {},
+
+			ruff = {},
+
 			jsonls = {},
 
 			bashls = {},
@@ -167,12 +171,16 @@ return {
 		vim.list_extend(ensure_installed, {
 			"stylua", -- Used to format Lua code
 			"selene", -- Linter
+			"ruff", -- Python linter and formatter
+			"roslyn-language-server", -- C# LSP, driven by roslyn.nvim
+			"csharpier", -- C# formatter
 		})
 		require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
 		require("mason-lspconfig").setup({
 			automatic_enable = {
-				exclude = { "luau_lsp" },
+				-- roslyn is started by roslyn.nvim, not lspconfig. Enabling both starts two servers.
+				exclude = { "luau_lsp", "roslyn", "roslyn_ls" },
 			},
 			ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
 			automatic_installation = false,

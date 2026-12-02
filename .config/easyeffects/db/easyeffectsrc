@@ -7,7 +7,7 @@ mostUsedPresets=Test,Normal
 plugins=rnnoise#0,equalizer#0,compressor#0,gate#0,limiter#0
 usedPresets=Test:6,Normal:4
 visiblePage=pluginsPage
-visiblePlugin=limiter#0
+visiblePlugin=rnnoise#0
 
 [StreamOutputs]
 outputDevice=alsa_output.usb-352f_PD200X_Podcast_Microphone_214b206000000178-00.analog-stereo
@@ -15,4 +15,4 @@ outputDevice=alsa_output.usb-352f_PD200X_Podcast_Microphone_214b206000000178-00.
 [Window]
 height=725
 visiblePage=inputPage
-width=1352
+width=1346

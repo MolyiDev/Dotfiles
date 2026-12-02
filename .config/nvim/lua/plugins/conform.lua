@@ -19,6 +19,7 @@ return { -- Autoformat
 		formatters_by_ft = {
 			lua = { "stylua" },
 			luau = { "stylua" },
+			cs = { "csharpier" },
 			typescript = { "prettier" },
 			typescriptreact = { "prettier" },
 			qml = { "qmlformat" },

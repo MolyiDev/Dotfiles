@@ -1,0 +1,4 @@
+# Loaded by ly (/etc/ly/setup.sh) at X login.
+
+# Java AWT/Swing doesn't recognize bspwm (a non-reparenting WM): windows stay blank and ignore input.
+export _JAVA_AWT_WM_NONREPARENTING=1

@@ -17,6 +17,12 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$PATH:$HOME/.pesde/bin"
 
+# DOTNET
+export PATH="$PATH:$HOME/.dotnet/tools"
+export DOTNET_ROLL_FORWARD=Major
+
 ### Scripts Variables ###
 export INTERNET_MAX_RETRIES=30
-export MONKEYTYPE_API_KEY=""
+
+# Secrets / API keys (untracked)
+[[ -f "$HOME/.zshenv.local" ]] && source "$HOME/.zshenv.local"
