@@ -48,15 +48,15 @@ super + n
 
 # Area selection
 super + shift + s
-	maim -s | tee ~/Pictures/Screenshots/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png
+	maim -s | tee /mnt/HDD/Images/Screenshots/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png
 
 # Full screen
 super + shift + o
-	maim | tee ~/Pictures/Screenshots/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png
+	maim | tee /mnt/HDD/Images/Screenshots/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png
 
 # Focused window
 super + shift + w
-	maim -i $(xdotool getactivewindow) | tee ~/Pictures/Screenshots/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png
+	maim -i $(xdotool getactivewindow) | tee /mnt/HDD/Images/Screenshots/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png
 
 
 ### Utils ###

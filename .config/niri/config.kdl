@@ -99,7 +99,7 @@ environment {
     EDITOR "nvim"
 }
 
-screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "/mnt/HDD/Images/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 // Animations
 // Wiki: https://yalter.github.io/niri/Configuration:-Animations

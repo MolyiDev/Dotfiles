@@ -106,11 +106,11 @@ exec systemctl --user import-environment GTK_THEME MOZ_ENABLE_WAYLAND VISUAL EDI
 
 # Image
     # Area selection
-    bindsym $mainMod+Shift+S exec grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/Screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy
+    bindsym $mainMod+Shift+S exec grim -g "$(slurp)" - | tee /mnt/HDD/Images/Screenshots/Screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy
     # Full screen
-    bindsym $mainMod+Shift+O exec grim - | tee ~/Pictures/Screenshots/Screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy
+    bindsym $mainMod+Shift+O exec grim - | tee /mnt/HDD/Images/Screenshots/Screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy
     # Focused window
-    bindsym $mainMod+Shift+W exec grim -g "$(swaymsg -t get_tree | jq -r '.. | select(.focused?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"')" - | tee ~/Pictures/Screenshots/Screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy
+    bindsym $mainMod+Shift+W exec grim -g "$(swaymsg -t get_tree | jq -r '.. | select(.focused?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"')" - | tee /mnt/HDD/Images/Screenshots/Screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy
 
 # Move focus
     bindsym $mainMod+Left focus left
