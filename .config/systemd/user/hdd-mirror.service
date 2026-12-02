@@ -1,5 +1,5 @@
 [Unit]
-Description=Mirror /mnt/HDD to /mnt/HDD2
+Description=Back up ~/.claude, ActivityWatch, project .env and tools/, ~/.zshenv.local to /mnt/HDD, mirror /mnt/HDD to /mnt/HDD2
 RequiresMountsFor=/mnt/HDD /mnt/HDD2
 
 [Service]
