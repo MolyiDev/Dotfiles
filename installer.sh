@@ -25,7 +25,7 @@ PKGS_COMMON=(
     vlc vlc-plugins-all gimp xournalpp obs-studio
     thunar tumbler baobab pavucontrol
     pipewire pipewire-pulse pipewire-alsa wireplumber easyeffects qpwgraph
-    discord steam gamemode mangohud
+    discord steam gamemode mangohud wine
 )
 
 AUR_COMMON=(

@@ -66,6 +66,7 @@ alias c='clear'
 alias y='yazi'
 alias rsv='rojo serve'
 alias rmap='rojo sourcemap --watch --output sourcemap.json'
+alias claude2='CLAUDE_CONFIG_DIR=~/.claude-2 claude'  # second Max account
 
 # vi mode
 bindkey -v

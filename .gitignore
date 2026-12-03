@@ -57,9 +57,12 @@
 !/.config/xsettingsd/
 !/.config/yazi/
 
-### .local/share/fonts ###
+### .local (fonts, own scripts) ###
 !/.local/
 /.local/*
+!/.local/bin/
+/.local/bin/*
+!/.local/bin/studio-mcp
 !/.local/share/
 /.local/share/*
 !/.local/share/fonts/
@@ -80,7 +83,7 @@
 /.config/obs-studio/plugin_config/
 /.config/obs-studio/**/service.json
 /.config/systemd/user/default.target.wants/
-/.config/systemd/user/tripwire.service
+/.config/systemd/user/timers.target.wants/
 /.config/systemd/user/vinegar-trim-cmdhistory.*
 
 ### Secrets (never commit) ###

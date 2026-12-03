@@ -16,10 +16,10 @@ rsync -aHX \
     --exclude=/daemon/ --exclude='/daemon.*' --exclude='*.lock' --exclude=/tasks/ \
     "$HOME/.claude/" "$SRC/Backups/claude/" || [ $? = 24 ]
 
-# ActivityWatch: sqlite .backup is consistent while aw-server writes
+# ActivityWatch: sqlite .backup is consistent while aw-server writes; rollback journal, so wait out its write locks
 aw="$SRC/Backups/activitywatch"
 mkdir -p "$aw"
-sqlite3 -readonly "$HOME/.local/share/activitywatch/aw-server-rust/sqlite.db" ".backup '$aw/sqlite.db.tmp'"
+sqlite3 -readonly -cmd '.timeout 60000' "$HOME/.local/share/activitywatch/aw-server-rust/sqlite.db" ".backup '$aw/sqlite.db.tmp'"
 mv "$aw/sqlite.db.tmp" "$aw/sqlite.db"
 cp -a "$HOME/.local/share/activitywatch/aw-server-rust/device_id" "$HOME/.config/activitywatch/aw-server-rust/config.toml" "$aw/"
 

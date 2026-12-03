@@ -1,0 +1,25 @@
+#!/bin/sh
+# Roblox Studio's built-in MCP proxy (StudioMCP.exe) under system Wine.
+# Vinegar's Wine 11.0 cryptnet segfaults on the proxy's OCSP check; 11.23 works.
+# Own prefix: Studio only talks to it over localhost:13469, no shared wineserver needed.
+# stdout is the MCP stream, so everything else goes to stderr.
+
+VINEGAR="$HOME/.var/app/org.vinegarhq.Vinegar/data/vinegar"
+STUDIO_ROBLOX="$VINEGAR/prefixes/studio/drive_c/users/$USER/AppData/Local/Roblox"
+
+export WINEPREFIX="${STUDIO_MCP_PREFIX:-$HOME/.local/share/studio-mcp}"
+export WINEDEBUG=-all
+export WINEDLLOVERRIDES="mscoree,mshtml,winemenubuilder.exe="
+
+# Newest Studio version that ships the proxy
+exe=$(ls -td "$VINEGAR"/versions/version-*/StudioMCP.exe 2>/dev/null | head -n 1)
+[ -n "$exe" ] || { echo "studio-mcp: no StudioMCP.exe under $VINEGAR/versions" >&2; exit 1; }
+
+[ -d "$WINEPREFIX/drive_c" ] || wineboot -i >&2
+
+# Share Studio's auth.token so the WebSocket handshake authenticates
+local_roblox="$WINEPREFIX/drive_c/users/$USER/AppData/Local/Roblox"
+mkdir -p "$local_roblox" "$STUDIO_ROBLOX/StudioMCP"
+[ -L "$local_roblox/StudioMCP" ] || { rm -rf "$local_roblox/StudioMCP"; ln -s "$STUDIO_ROBLOX/StudioMCP" "$local_roblox/StudioMCP"; }
+
+exec wine "$exe" "$@"
